@@ -480,51 +480,6 @@ footer {
   flex-wrap: wrap;
 }
 
-/* ---------- Arabic / RTL ---------- */
-
-html[dir="rtl"] body {
-  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-  font-size: 15.5px;
-  line-height: 1.95;
-}
-
-/* pixel fonts have no Arabic glyphs: bold system font keeps the
-   chunky look without breaking letter joining */
-html[dir="rtl"] .hero h1,
-html[dir="rtl"] .hero .role,
-html[dir="rtl"] h2.sec,
-html[dir="rtl"] h3,
-html[dir="rtl"] .btn,
-html[dir="rtl"] .logo,
-html[dir="rtl"] .langs a,
-html[dir="rtl"] .tl .when,
-html[dir="rtl"] .contact-lines .k {
-  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-  font-weight: 800;
-  letter-spacing: 0;
-}
-
-html[dir="rtl"] .btn-cta,
-html[dir="rtl"] .slide-text h1,
-html[dir="rtl"] .slide-text .role {
-  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-  font-weight: 800;
-  letter-spacing: 0;
-}
-
-html[dir="rtl"] .slide-text h1 { font-size: clamp(18px, 4vw, 30px); }
-
-html[dir="rtl"] .slide-text .role { font-size: 13px; }
-
-html[dir="rtl"] .nav-links a { letter-spacing: 0; }
-/* keep the terminal-style logo in LTR order inside the RTL nav */
-html[dir="rtl"] .logo { direction: ltr; unicode-bidi: isolate; }
-html[dir="rtl"] .hero h1 { font-size: clamp(17px, 3.4vw, 25px); }
-html[dir="rtl"] h2.sec { font-size: clamp(14px, 2.4vw, 18px); }
-html[dir="rtl"] h3 { font-size: 13px; }
-html[dir="rtl"] .btn { font-size: 12px; }
-html[dir="rtl"] .langs a { font-size: 10px; }
-
 /* ---------- small screens ---------- */
 
 @media (max-width: 640px) {
