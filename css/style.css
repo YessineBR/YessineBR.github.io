@@ -14,8 +14,10 @@
   --acc2:  #ffec27;  /* arcade yellow  */
   --acc3:  #29adff;  /* arcade cyan    */
   --acc4:  #ff5d8f;  /* arcade pink    */
-  --acc5:  #ff9f1c;  /* arcade orange  */
-  --dark:  #05070c;
+  --acc5: #ff9f1c; /* arcade orange */
+  --dark: #05070c;
+  /* pixel box-arrow glyph for links that open in a new tab */
+  --ext-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cg fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M4 2.5H1V8.5H7V5'/%3E%3Cpath d='M4.5 5.5 8.5 1.5'/%3E%3Cpath d='M5.5 1H8.5V4'/%3E%3C/g%3E%3C/svg%3E");
   --px:    3px;
   --pixel-font: 'Press Start 2P', 'Courier New', monospace;
 }
@@ -149,6 +151,19 @@ a:focus-visible, .btn:focus-visible {
 }
 
 .btn-cta:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--dark); }
+
+/* external links: box-arrow icon says "opens in a new tab" */
+a.ext::after {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-inline-start: 0.35em;
+  vertical-align: -0.08em;
+  background-color: currentColor;
+  -webkit-mask: var(--ext-icon) center / contain no-repeat;
+  mask: var(--ext-icon) center / contain no-repeat;
+}
 
 /* scrollspy: active section link takes its accent colour + underline */
 .nav-links a.active { box-shadow: inset 0 -3px 0 currentColor; }
