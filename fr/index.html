@@ -16,39 +16,50 @@
   <div class="wrap nav-inner">
     <a class="logo" href="../index.html">&gt; yessine_</a>
     <div class="nav-links">
-      <a href="#about">Profil</a>
-      <a href="#skills">Compétences</a>
-      <a href="#projects">Projets</a>
-      <a href="#experience">Parcours</a>
-      <a href="#cv">CV</a>
-      <a href="#contact">Contact</a>
+      <a href="#about" data-accent="cyan">Profil</a>
+      <a href="#skills" data-accent="yellow">Compétences</a>
+      <a href="#projects" data-accent="pink">Projets</a>
+      <a href="#experience" data-accent="green">Parcours</a>
+      <a href="#cv" data-accent="orange">CV</a>
+      <a href="#contact" data-accent="cyan">Contact</a>
     </div>
-    <div class="langs">
-      <a href="../index.html">EN</a>
-      <a href="index.html" class="active" aria-current="page">FR</a>
-      <a href="../ar/index.html">AR</a>
+    <div class="nav-right">
+      <div class="langs">
+        <a href="../index.html">EN</a>
+        <a href="index.html" class="active" aria-current="page">FR</a>
+        <a href="../ar/index.html">AR</a>
+      </div>
+      <a class="btn-cta" href="../docs_and_references/Yessine_Ben_Rhouma_CV_fr.pdf" download>Télécharger le CV</a>
     </div>
   </div>
 </nav>
 
-<header class="wrap hero">
-  <div class="avatar-frame">
-    <canvas id="avatar" width="72" height="72" data-src="../assets/img/yessine.jpg"
-            role="img" aria-label="Portrait pixelisé de Yessine Ben Rhouma"></canvas>
-  </div>
-  <div class="hero-text">
-    <h1>Yessine Ben Rhouma</h1>
-    <p class="role">Développeur Full-Stack &amp; Leader Technique <span class="blink">▌</span></p>
-    <p class="tagline">
-      Je construis des logiciels de production pour des entreprises clientes et du
-      groupe — et je suis actuellement en freelance tout en développant Renta,
-      un SaaS de location de voitures multi-tenant écrit en Rust.
-    </p>
-    <div class="btn-row">
-      <a class="btn" href="../docs_and_references/Yessine_Ben_Rhouma_CV_fr.pdf" download>Télécharger le CV ↓</a>
-      <a class="btn ghost" href="https://github.com/YessineBR" rel="me">GitHub</a>
-      <a class="btn ghost" href="mailto:ben.rhouma.yessine0610@gmail.com">Me contacter</a>
+<header class="hero-scene" id="top">
+  <div class="slide s1 is-active">
+    <div class="scene"></div>
+    <div class="wrap slide-text">
+      <h1>Yessine Ben Rhouma</h1>
+      <p class="role">Développeur Full-Stack &amp; Leader Technique</p>
     </div>
+  </div>
+  <div class="slide s2">
+    <div class="scene"></div>
+    <div class="wrap slide-text">
+      <h1>Développement de Renta</h1>
+      <p class="role">Un SaaS de location de voitures multi-tenant en Rust</p>
+    </div>
+  </div>
+  <div class="slide s3">
+    <div class="scene"></div>
+    <div class="wrap slide-text">
+      <h1>8 systèmes livrés</h1>
+      <p class="role">CTO chez aqwa Group · 25 employés · Tunisie, Allemagne, EAU</p>
+    </div>
+  </div>
+  <div class="slide-dots">
+    <button type="button" aria-label="Diapositive 1"></button>
+    <button type="button" aria-label="Diapositive 2"></button>
+    <button type="button" aria-label="Diapositive 3"></button>
   </div>
 </header>
 
@@ -57,22 +68,28 @@
   <section id="about">
     <h2 class="sec">Profil</h2>
     <div class="pixel-rule"></div>
-    <div class="frame">
-      <p>
-        Développeur full-stack et leader technique avec plus de trois ans d'expérience
-        dans la création de logiciels pour des entreprises clientes et des entreprises
-        du groupe. J'ai dirigé une équipe de 5 personnes en tant que CTO chez aqwa
-        Group, livrant 8 systèmes métier — ERP, plateforme de location de voitures,
-        plateforme d'emploi, système d'exploitation de bureau — utilisés par 25
-        employés en Tunisie, en Allemagne et aux Émirats arabes unis, avec des MVP
-        en moyenne en 1,5 mois.
-      </p>
-      <p>
-        Depuis juillet 2026, je travaille en freelance — récemment des graphiques de
-        stands et des visuels prêts pour l'impression pour 9 stands au SIAT 2026 à
-        Tunis — tout en développant Renta en Rust. Je travaille en arabe, anglais
-        (C1), français (B2), et un peu d'allemand et de japonais (A2).
-      </p>
+    <div class="frame about-grid">
+      <div class="avatar-frame">
+        <canvas id="avatar" width="72" height="72" data-src="../assets/img/yessine.jpg"
+                role="img" aria-label="Portrait pixelisé de Yessine Ben Rhouma"></canvas>
+      </div>
+      <div class="about-text">
+        <p>
+          Développeur full-stack et leader technique avec plus de trois ans d'expérience
+          dans la création de logiciels pour des entreprises clientes et des entreprises
+          du groupe. J'ai dirigé une équipe de 5 personnes en tant que CTO chez aqwa
+          Group, livrant 8 systèmes métier — ERP, plateforme de location de voitures,
+          plateforme d'emploi, système d'exploitation de bureau — utilisés par 25
+          employés en Tunisie, en Allemagne et aux Émirats arabes unis, avec des MVP
+          en moyenne en 1,5 mois.
+        </p>
+        <p>
+          Depuis juillet 2026, je travaille en freelance — récemment des graphiques de
+          stands et des visuels prêts pour l'impression pour 9 stands au SIAT 2026 à
+          Tunis — tout en développant Renta en Rust. Je travaille en arabe, anglais
+          (C1), français (B2), et un peu d'allemand et de japonais (A2).
+        </p>
+      </div>
     </div>
   </section>
 
@@ -278,5 +295,6 @@
 </footer>
 
 <script src="../js/pixelate.js"></script>
+<script src="../js/site.js"></script>
 </body>
 </html>

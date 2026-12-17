@@ -16,39 +16,50 @@
   <div class="wrap nav-inner">
     <a class="logo" href="../index.html">&gt; yessine_</a>
     <div class="nav-links">
-      <a href="#about">نبذة</a>
-      <a href="#skills">المهارات</a>
-      <a href="#projects">المشاريع</a>
-      <a href="#experience">الخبرة</a>
-      <a href="#cv">السيرة الذاتية</a>
-      <a href="#contact">التواصل</a>
+      <a href="#about" data-accent="cyan">نبذة</a>
+      <a href="#skills" data-accent="yellow">المهارات</a>
+      <a href="#projects" data-accent="pink">المشاريع</a>
+      <a href="#experience" data-accent="green">الخبرة</a>
+      <a href="#cv" data-accent="orange">السيرة الذاتية</a>
+      <a href="#contact" data-accent="cyan">التواصل</a>
     </div>
-    <div class="langs">
-      <a href="../index.html">EN</a>
-      <a href="../fr/index.html">FR</a>
-      <a href="index.html" class="active" aria-current="page">AR</a>
+    <div class="nav-right">
+      <div class="langs">
+        <a href="../index.html">EN</a>
+        <a href="../fr/index.html">FR</a>
+        <a href="index.html" class="active" aria-current="page">AR</a>
+      </div>
+      <a class="btn-cta" href="../docs_and_references/Yessine_Ben_Rhouma_CV_ar.pdf" download>حمّل السيرة الذاتية</a>
     </div>
   </div>
 </nav>
 
-<header class="wrap hero">
-  <div class="avatar-frame">
-    <canvas id="avatar" width="72" height="72" data-src="../assets/img/yessine.jpg"
-            role="img" aria-label="صورة بالبكسل لـياسين بن رحومة"></canvas>
-  </div>
-  <div class="hero-text">
-    <h1>ياسين بن رحومة</h1>
-    <p class="role">مطور Full-Stack وقائد تقني — Yessine Ben Rhouma <span class="blink">▌</span></p>
-    <p class="tagline">
-      أبني برمجيات للإنتاج لشركات عملاء ولشركات ضمن المجموعات — وأعمل حالياً كمستقل
-      بينما أطور Renta، منصة برمجيات كخدمة متعددة المستأجرين لتأجير السيارات مكتوبة
-      بلغة Rust.
-    </p>
-    <div class="btn-row">
-      <a class="btn" href="../docs_and_references/Yessine_Ben_Rhouma_CV_ar.pdf" download>تحميل السيرة الذاتية ↓</a>
-      <a class="btn ghost" href="https://github.com/YessineBR" rel="me">GitHub</a>
-      <a class="btn ghost" href="mailto:ben.rhouma.yessine0610@gmail.com">تواصل معي</a>
+<header class="hero-scene" id="top">
+  <div class="slide s1 is-active">
+    <div class="scene"></div>
+    <div class="wrap slide-text">
+      <h1>ياسين بن رحومة</h1>
+      <p class="role">مطور Full-Stack وقائد تقني</p>
     </div>
+  </div>
+  <div class="slide s2">
+    <div class="scene"></div>
+    <div class="wrap slide-text">
+      <h1>تطوير Renta</h1>
+      <p class="role">منصة برمجيات كخدمة متعددة المستأجرين لتأجير السيارات بلغة Rust</p>
+    </div>
+  </div>
+  <div class="slide s3">
+    <div class="scene"></div>
+    <div class="wrap slide-text">
+      <h1>8 أنظمة سُلّمت</h1>
+      <p class="role">CTO في aqwa Group · 25 موظفاً · تونس وألمانيا والإمارات</p>
+    </div>
+  </div>
+  <div class="slide-dots">
+    <button type="button" aria-label="شريحة 1"></button>
+    <button type="button" aria-label="شريحة 2"></button>
+    <button type="button" aria-label="شريحة 3"></button>
   </div>
 </header>
 
@@ -57,19 +68,25 @@
   <section id="about">
     <h2 class="sec">نبذة</h2>
     <div class="pixel-rule"></div>
-    <div class="frame">
-      <p>
-        مطور Full-Stack وقائد تقني مع أكثر من ثلاث سنوات من الخبرة في بناء البرمجيات
-        لشركات عملاء ولشركات ضمن مجموعات. أدرت فريقاً من 5 أشخاص بمنصب المدير التقني
-        (CTO) في aqwa Group، حيث سلّمت 8 أنظمة عمل — ERP، منصة تأجير سيارات، منصة
-        توظيف، نظام تشغيل مكتبي — يستخدمها 25 موظفاً في تونس وألمانيا والإمارات
-        العربية المتحدة، مع MVP بمتوسط شهر ونصف.
-      </p>
-      <p>
-        منذ يوليو 2026 أعمل كمستقل — آخرها رسوم الأجنحة والمرئيات الجاهزة للطباعة
-        لـ 9 أجنحة معروضة في SIAT 2026 بتونس — بينما أطور Renta بلغة Rust. أعمل
-        بالعربية والإنجليزية (C1) والفرنسية (B2)، وبعض الألمانية واليابانية (A2).
-      </p>
+    <div class="frame about-grid">
+      <div class="avatar-frame">
+        <canvas id="avatar" width="72" height="72" data-src="../assets/img/yessine.jpg"
+                role="img" aria-label="صورة بالبكسل لـياسين بن رحومة"></canvas>
+      </div>
+      <div class="about-text">
+        <p>
+          مطور Full-Stack وقائد تقني مع أكثر من ثلاث سنوات من الخبرة في بناء البرمجيات
+          لشركات عملاء ولشركات ضمن مجموعات. أدرت فريقاً من 5 أشخاص بمنصب المدير التقني
+          (CTO) في aqwa Group، حيث سلّمت 8 أنظمة عمل — ERP، منصة تأجير سيارات، منصة
+          توظيف، نظام تشغيل مكتبي — يستخدمها 25 موظفاً في تونس وألمانيا والإمارات
+          العربية المتحدة، مع MVP بمتوسط شهر ونصف.
+        </p>
+        <p>
+          منذ يوليو 2026 أعمل كمستقل — آخرها رسوم الأجنحة والمرئيات الجاهزة للطباعة
+          لـ 9 أجنحة معروضة في SIAT 2026 بتونس — بينما أطور Renta بلغة Rust. أعمل
+          بالعربية والإنجليزية (C1) والفرنسية (B2)، وبعض الألمانية واليابانية (A2).
+        </p>
+      </div>
     </div>
   </section>
 
@@ -272,5 +289,6 @@
 </footer>
 
 <script src="../js/pixelate.js"></script>
+<script src="../js/site.js"></script>
 </body>
 </html>
