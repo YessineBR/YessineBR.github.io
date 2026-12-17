@@ -677,6 +677,16 @@
     }
   });
 
+  // edge fade on the mobile link rail while it overflows
+  var rail = document.querySelector('.nav-links');
+  var navInner = document.querySelector('.nav-inner');
+  function railFade() {
+    if (!rail || !navInner) return;
+    navInner.classList.toggle('rail-fade', rail.scrollWidth > rail.clientWidth + 2);
+  }
+  window.addEventListener('resize', railFade);
+  railFade();
+
   // scrollspy: colour the nav link of the section in view
   var links = [].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
   var map = {};
