@@ -284,6 +284,7 @@ a.ext::after {
 /* ---------- avatar + buttons (shared) ---------- */
 
 .avatar-frame {
+  position: relative;
   flex: 0 0 auto;
   width: 186px;
   height: 186px;
@@ -293,11 +294,24 @@ a.ext::after {
   box-shadow: 8px 8px 0 var(--dark), 0 0 26px rgba(0, 228, 54, 0.22);
 }
 
+/* photo as-is, light CRT: scanlines + vignette overlay, mild colour lift */
+.avatar-frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.20) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.26) 100%);
+}
+
 #avatar {
   display: block;
   width: 100%;
   height: 100%;
-  image-rendering: pixelated;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: saturate(1.12) contrast(1.06) brightness(1.03);
 }
 
 .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
