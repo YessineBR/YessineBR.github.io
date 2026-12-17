@@ -1279,7 +1279,6 @@ footer {
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    cursor: var(--cur-hscroll), ew-resize;
   }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a { flex: 0 0 auto; font-size: 12px; padding: 4px 7px; }
@@ -1289,16 +1288,3 @@ footer {
 @media (max-width: 400px) {
   .nav-links a { font-size: 11px; padding: 3px 5px; }
 }
-
-/* ---------- pixel cursors ---------- */
-:root {
-  --cur-arrow: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAATUlEQVR42s3TSwoAIAgAUe9/6amgQKTy06YHLtoMESl0IjKmhqkcQSlFMNIRNlIRDsIRLkIRHG6EAC+C7qyzmdxzVD/Vc+CjWzxtZ1YDAnn1C9wFxIEAAAAASUVORK5CYII=") 0 0;
-  --cur-hand: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAOElEQVR42mNgwA3+QzFZ4D8MkGvISDfgPxYD/pNsMzogxpD/hAAhQyg2gGIv4DSE7JigND8MEQAAXYrNM24OaXgAAAAASUVORK5CYII=") 7 1;
-  --cur-hscroll: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALElEQVR42mNgGAXI4D8l6v+DAAmGoKhH5hCN4Xr+UwgodwE1woAqsTAKKAAAAByHeUtbwBAAAAAASUVORK5CYII=") 8 7;
-}
-
-html { cursor: var(--cur-arrow), auto; }
-a, button, .btn-cta, [role="button"], input, select, textarea, summary {
-  cursor: var(--cur-hand), pointer;
-}
-a:active, button:active { cursor: var(--cur-hand), pointer; }
