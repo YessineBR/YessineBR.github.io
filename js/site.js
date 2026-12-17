@@ -1,5 +1,27 @@
 /* Hero slideshow (auto-advance + dots) and nav scrollspy. */
 (function () {
+  /* theme toggle: persisted choice, applied by the head script on load */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  var LABELS = {
+    en: { dark: 'Switch to light mode', light: 'Switch to dark mode' },
+    fr: { dark: 'Passer en mode clair', light: 'Passer en mode sombre' }
+  };
+  function syncThemeLabel(t) {
+    if (!themeBtn) return;
+    var l = LABELS[root.lang.slice(0, 2)] || LABELS.en;
+    themeBtn.setAttribute('aria-label', l[t]);
+  }
+  syncThemeLabel(root.getAttribute('data-theme') || 'dark');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', t);
+      try { localStorage.setItem('theme', t); } catch (e) {}
+      syncThemeLabel(t);
+    });
+  }
+
   var slides = [].slice.call(document.querySelectorAll('.hero-scene .slide'));
   var dots = [].slice.call(document.querySelectorAll('.slide-dots button'));
   var i = 0;

@@ -20,6 +20,33 @@
   --ext-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cg fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M4 2.5H1V8.5H7V5'/%3E%3Cpath d='M4.5 5.5 8.5 1.5'/%3E%3Cpath d='M5.5 1H8.5V4'/%3E%3C/g%3E%3C/svg%3E");
   --px:    3px;
   --pixel-font: 'Press Start 2P', 'Courier New', monospace;
+  --topbar:  rgba(14, 16, 22, 0.94);
+  --scan:    rgba(0, 0, 0, 0.14);
+  --glow-av: rgba(0, 228, 54, 0.22);
+  --glow-dot: rgba(0, 228, 54, 0.5);
+  color-scheme: dark;
+  /* pixel sun / moon glyphs for the theme toggle */
+  --icon-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='3.5' y='3.5' width='3' height='3' fill='black'/%3E%3Cg stroke='black' stroke-width='1.4'%3E%3Cpath d='M5 0.6v1.6M5 7.8v1.6M0.6 5h1.6M7.8 5h1.6M1.9 1.9l1.1 1.1M7 7l1.1 1.1M8.1 1.9L7 3M3 7l-1.1 1.1'/%3E%3C/g%3E%3C/svg%3E");
+  --icon-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='black' d='M6.6 0.8a4.4 4.4 0 1 0 2.6 7.9A4.8 4.8 0 0 1 6.6 0.8z'/%3E%3C/svg%3E");
+}
+
+/* light theme: same pixel chrome, daylight palette */
+html[data-theme="light"] {
+  --bg:    #f1efe7;
+  --bg2:   #fbfaf6;
+  --bg3:   #1a1c22;
+  --ink:   #16181d;
+  --muted: #4b515b;
+  --acc:   #00912f;  /* deep green, readable on light */
+  --acc2:  #8f6b00;  /* amber, readable on light       */
+  --acc3:  #0077b6;
+  --acc4:  #d6336c;
+  --acc5:  #b45309;
+  --topbar:  rgba(241, 239, 231, 0.94);
+  --scan:    rgba(0, 0, 0, 0.06);
+  --glow-av: rgba(0, 145, 47, 0.16);
+  --glow-dot: rgba(0, 145, 47, 0.35);
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -45,7 +72,7 @@ body::before {
   background: repeating-linear-gradient(
     0deg,
     rgba(0, 0, 0, 0) 0 2px,
-    rgba(0, 0, 0, 0.14) 2px 4px
+    var(--scan) 2px 4px
   );
 }
 
@@ -68,7 +95,7 @@ a:focus-visible, .btn:focus-visible {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(14, 16, 22, 0.94);
+  background: var(--topbar);
   border-bottom: var(--px) solid var(--bg3);
 }
 
@@ -144,8 +171,8 @@ a:focus-visible, .btn:focus-visible {
   line-height: 1.7;
   text-decoration: none;
   color: #10131a;
-  background: #d9d9d9;
-  border: var(--px) solid #d9d9d9;
+  background: var(--acc4);
+  border: var(--px) solid var(--acc4);
   padding: 10px 12px;
   box-shadow: 4px 4px 0 var(--dark);
 }
@@ -255,7 +282,8 @@ a.ext::after {
   font-size: clamp(9px, 1.6vw, 12px);
   line-height: 2;
   margin: 0;
-  color: var(--acc2);
+  /* scenes stay dark in both themes: keep bright yellow */
+  color: #ffec27;
   text-shadow: 2px 2px 0 var(--dark);
 }
 
@@ -291,7 +319,7 @@ a.ext::after {
   padding: 6px;
   background: var(--bg2);
   border: var(--px) solid var(--acc);
-  box-shadow: 8px 8px 0 var(--dark), 0 0 26px rgba(0, 228, 54, 0.22);
+  box-shadow: 8px 8px 0 var(--dark), 0 0 26px var(--glow-av);
 }
 
 /* photo as-is, light CRT: scanlines + vignette overlay, mild colour lift */
@@ -374,7 +402,7 @@ h2.sec {
   height: 4px;
   margin: 0 0 28px;
   opacity: 0.85;
-  background: repeating-linear-gradient(90deg, var(--acc) 0 8px, transparent 8px 16px);
+  background: repeating-linear-gradient(90deg, var(--acc) 0 8px, var(--acc2) 8px 16px, var(--acc3) 16px 24px, var(--acc4) 24px 32px, transparent 32px 44px);
 }
 
 h3 {
@@ -400,7 +428,7 @@ h3 {
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 
-.card { transition: border-color 0.12s steps(2); }
+.card { position: relative; transition: border-color 0.12s steps(2); }
 .card:hover { border-color: var(--acc); }
 
 .card p { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
@@ -424,6 +452,69 @@ h3 {
 }
 
 .chip.hl { border-color: var(--acc); color: var(--acc); }
+
+/* ---------- colour pops (Pixel Picnic reference) ---------- */
+
+/* section headings mirror their nav accent */
+#about h2.sec      { color: var(--acc3); }
+#skills h2.sec     { color: var(--acc2); }
+#projects h2.sec   { color: var(--acc4); }
+#experience h2.sec { color: var(--acc); }
+#cv h2.sec         { color: var(--acc5); }
+
+/* chip highlights and card corner studs rotate through accents */
+.grid-3 .card:nth-child(3n+2) .chip.hl { border-color: var(--acc3); color: var(--acc3); }
+.grid-3 .card:nth-child(3n+3) .chip.hl { border-color: var(--acc4); color: var(--acc4); }
+.card::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--px));
+  inset-inline-end: calc(-1 * var(--px));
+  width: 9px;
+  height: 9px;
+  background: var(--acc2);
+}
+.grid-3 .card:nth-child(3n+2)::before { background: var(--acc3); }
+.grid-3 .card:nth-child(3n+3)::before { background: var(--acc4); }
+.grid-2 .card:nth-child(2n+1)::before { background: var(--acc3); }
+.grid-2 .card:nth-child(2n+2)::before { background: var(--acc5); }
+
+/* timeline dots rotate through accents */
+.tl li:nth-child(2)::before { background: var(--acc3); }
+.tl li:nth-child(3)::before { background: var(--acc4); }
+.tl li:nth-child(4)::before { background: var(--acc5); }
+
+/* reference-style pink word highlight */
+mark { background: var(--acc4); color: var(--dark); padding: 0 5px; }
+
+/* theme toggle: pixel button with sun / moon mask */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: var(--bg2);
+  border: 2px solid var(--bg3);
+  cursor: pointer;
+}
+
+.theme-toggle:hover { border-color: var(--acc); }
+
+.theme-toggle::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-color: var(--ink);
+  -webkit-mask: var(--icon-sun) center / contain no-repeat;
+  mask: var(--icon-sun) center / contain no-repeat;
+}
+
+html[data-theme="light"] .theme-toggle::before {
+  -webkit-mask: var(--icon-moon) center / contain no-repeat;
+  mask: var(--icon-moon) center / contain no-repeat;
+}
 
 /* ---------- experience timeline ---------- */
 
@@ -451,7 +542,7 @@ h3 {
   height: 14px;
   background: var(--acc);
   border: 3px solid var(--dark);
-  box-shadow: 0 0 10px rgba(0, 228, 54, 0.5);
+  box-shadow: 0 0 10px var(--glow-dot);
 }
 
 .tl .when {
