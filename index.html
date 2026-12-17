@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yessine Ben Rhouma — Full-Stack Developer &amp; Technical Leader</title>
+  <meta name="description" content="Full-stack developer and technical lead. Rust, React, Django, Flutter. Based in Tunis. CV in English, French, and Arabic.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html">&gt; yessine_</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="langs">
+      <a href="index.html" class="active" aria-current="page">EN</a>
+      <a href="fr/index.html">FR</a>
+      <a href="ar/index.html">AR</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div class="avatar-frame">
+    <canvas id="avatar" width="72" height="72" data-src="assets/img/yessine.jpg"
+            role="img" aria-label="Pixel-art portrait of Yessine Ben Rhouma"></canvas>
+  </div>
+  <div class="hero-text">
+    <h1>Yessine Ben Rhouma</h1>
+    <p class="role">Full-Stack Developer &amp; Technical Leader <span class="blink">▌</span></p>
+    <p class="tagline">
+      I build production software for client and group businesses — and I'm currently
+      freelancing while building Renta, a multi-tenant car-rental SaaS written in Rust.
+    </p>
+    <div class="btn-row">
+      <a class="btn" href="docs_and_references/Yessine_Ben_Rhouma_CV_en.pdf" download>Download CV ↓</a>
+      <a class="btn ghost" href="https://github.com/YessineBR" rel="me">GitHub</a>
+      <a class="btn ghost" href="mailto:ben.rhouma.yessine0610@gmail.com">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <h2 class="sec">About</h2>
+    <div class="pixel-rule"></div>
+    <div class="frame">
+      <p>
+        Full-stack developer and technical lead with over three years of experience
+        building software for client and group businesses. I led a 5-person team as
+        CTO at aqwa Group, shipping 8 business systems — ERPs, a car-rental platform,
+        a job platform, an office OS — used by 25 staff across Tunisia, Germany, and
+        the UAE, with MVPs delivered in an average of 1.5 months.
+      </p>
+      <p>
+        Since July 2026 I've been freelance — most recently stand graphics and
+        print-ready visuals for 9 exhibition stands at SIAT 2026 in Tunis — while
+        building Renta in Rust. I work in Arabic, English (C1), French (B2), and
+        some German and Japanese (A2).
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="sec">Skills</h2>
+    <div class="pixel-rule"></div>
+    <div class="grid-3">
+      <div class="frame card">
+        <h3>Frontend</h3>
+        <div class="chips">
+          <span class="chip hl">React</span><span class="chip hl">Next.js</span>
+          <span class="chip">Flutter/Dart</span><span class="chip">Tailwind CSS</span>
+          <span class="chip">CSS</span><span class="chip">Responsive design</span>
+        </div>
+      </div>
+      <div class="frame card">
+        <h3>Backend</h3>
+        <div class="chips">
+          <span class="chip hl">Node.js</span><span class="chip hl">Django</span>
+          <span class="chip">Python</span><span class="chip">PHP</span>
+          <span class="chip">REST API design</span><span class="chip">WebSockets</span>
+          <span class="chip">Domain-Driven Design</span>
+        </div>
+      </div>
+      <div class="frame card">
+        <h3>Database &amp; Infra</h3>
+        <div class="chips">
+          <span class="chip hl">PostgreSQL</span><span class="chip">Docker</span>
+          <span class="chip">Docker Compose</span><span class="chip">Linux</span>
+          <span class="chip">Cloud &amp; on-prem</span>
+        </div>
+      </div>
+      <div class="frame card">
+        <h3>DevOps &amp; Tools</h3>
+        <div class="chips">
+          <span class="chip">Git</span><span class="chip">CI/CD</span>
+          <span class="chip">Shell scripting</span><span class="chip">Infra automation</span>
+        </div>
+      </div>
+      <div class="frame card">
+        <h3>Networking</h3>
+        <div class="chips">
+          <span class="chip">VLANs</span><span class="chip">Firewalls</span>
+          <span class="chip">DHCP/DNS</span><span class="chip">Routing</span>
+          <span class="chip">Server admin</span>
+        </div>
+      </div>
+      <div class="frame card">
+        <h3>Security</h3>
+        <div class="chips">
+          <span class="chip">Cybersecurity fundamentals</span>
+          <span class="chip">RBAC</span><span class="chip">Code quality</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="sec">Projects</h2>
+    <div class="pixel-rule"></div>
+    <div class="grid-2">
+      <div class="frame card">
+        <h3>Renta — Personal Project</h3>
+        <p>
+          A multi-tenant car-rental operations SaaS, built end-to-end in Rust.
+          Axum backend with 80 route handlers, PostgreSQL 18 with row-level
+          security and envelope-encrypted customer PII, React/TypeScript frontend
+          in three languages including full RTL Arabic. Append-only fiscal
+          ledger, TOTP multi-factor auth, crypto-shred erasure.
+        </p>
+        <p class="meta">Nov 2026 – present · in development</p>
+        <div class="chips">
+          <span class="chip hl">Rust</span><span class="chip hl">Axum</span>
+          <span class="chip">PostgreSQL</span><span class="chip">React</span>
+          <span class="chip">TypeScript</span><span class="chip">Tauri</span>
+        </div>
+        <p class="meta">80 route handlers · 169 Rust tests · 5 frontend test suites · ~30k lines Rust / ~8k TS</p>
+      </div>
+      <div class="frame card">
+        <h3>aqwa Group — 8 Business Systems</h3>
+        <p>
+          As CTO, designed and built the software stack for companies within the
+          aqwa group: an ERP/CRM for aqwa Studies, a car-rental platform
+          (aqwa Cars), the Jobify.World job platform with a Flutter mobile app,
+          GoLynk, the Solvyr office OS, EvacuMe, the ans-btp site, and the
+          group's internal web stack (HR, CMS, admin).
+        </p>
+        <p class="meta">Jan 2024 – Jul 2026 · 8 systems · MVPs in 1.5 months avg · 25 staff in TN/DE/UAE</p>
+        <div class="chips">
+          <span class="chip">Django</span><span class="chip">React</span>
+          <span class="chip">Next.js</span><span class="chip">Flutter</span>
+          <span class="chip">Node.js</span><span class="chip">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="frame card">
+        <h3>Ulmus Technologie — Client Sites</h3>
+        <p>
+          Shipped 7 client websites across Tunisia and France as solo developer,
+          plus internal workflow tools and Flutter mobile apps. Critical ERPs
+          hosted on-premises, marketing sites on OVH cloud.
+        </p>
+        <p class="meta">Jan 2023 – Dec 2023 · 7 client websites · TN + FR</p>
+        <div class="chips">
+          <span class="chip">Dart/Flutter</span><span class="chip">Web</span>
+          <span class="chip">On-prem</span><span class="chip">OVH cloud</span>
+        </div>
+      </div>
+      <div class="frame card">
+        <h3>SIAT 2026 — Freelance Design</h3>
+        <p>
+          Stand graphics and print-ready visuals for 9 exhibition stands at the
+          International Agricultural Investment &amp; Technology Exhibition in
+          Tunis, from a 15 m² booth to APIA's 250 m² build — the largest —
+          with 3EC / StandTunisie.
+        </p>
+        <p class="meta">Aug 2026 – present · 9 stands · 15–250 m²</p>
+        <div class="chips">
+          <span class="chip">Graphic design</span><span class="chip">Print-ready visuals</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="sec">Experience</h2>
+    <div class="pixel-rule"></div>
+    <ul class="tl">
+      <li>
+        <span class="when">NOV 2026 — PRESENT</span>
+        <h3>Renta — Personal Project</h3>
+        <div class="org">Self-directed · full-stack Rust SaaS</div>
+        <ul>
+          <li>Building a multi-tenant car-rental operations platform: Axum + PostgreSQL backend, React/TypeScript frontend, EN/FR/AR with full RTL.</li>
+        </ul>
+      </li>
+      <li>
+        <span class="when">AUG 2026 — PRESENT</span>
+        <h3>Full-Stack Developer and Technical Consultant</h3>
+        <div class="org">Freelance</div>
+        <ul>
+          <li>Designed stand graphics and print-ready visuals for 9 exhibition stands at SIAT 2026 (Tunis), with 3EC / StandTunisie.</li>
+        </ul>
+      </li>
+      <li>
+        <span class="when">JAN 2024 — JUL 2026</span>
+        <h3>Chief Technology Officer &amp; Full-Stack Developer</h3>
+        <div class="org">aqwa Group</div>
+        <ul>
+          <li>Led a 5-person cross-functional team; delivered 8 systems for group companies across multiple industries, MVPs in an average of 1.5 months.</li>
+          <li>Built ERP, CRM, car-rental and job platforms, accounting tools, and marketing automation from scratch — serving 25 staff across Tunisia, Germany, and the UAE.</li>
+          <li>Ran cloud and on-premises infrastructure: VLANs, firewalls, DHCP/DNS, CI/CD pipelines, technical standards.</li>
+        </ul>
+      </li>
+      <li>
+        <span class="when">JAN 2023 — DEC 2023</span>
+        <h3>Lead Developer</h3>
+        <div class="org">Ulmus Technologie</div>
+        <ul>
+          <li>Shipped 7 client websites across Tunisia and France as a solo developer.</li>
+          <li>Set up client deployments: critical ERPs on-premises, marketing websites on OVH cloud.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section id="cv">
+    <h2 class="sec">CV</h2>
+    <div class="pixel-rule"></div>
+    <div class="frame">
+      <p>The full CV in three languages, as PDF:</p>
+      <div class="btn-row">
+        <a class="btn" href="docs_and_references/Yessine_Ben_Rhouma_CV_en.pdf" download>English PDF ↓</a>
+        <a class="btn ghost" href="docs_and_references/Yessine_Ben_Rhouma_CV_fr.pdf" download>Français ↓</a>
+        <a class="btn ghost" href="docs_and_references/Yessine_Ben_Rhouma_CV_ar.pdf" download>Arabic ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="sec">Contact</h2>
+    <div class="pixel-rule"></div>
+    <div class="frame">
+      <ul class="contact-lines">
+        <li><span class="k">EMAIL</span> <a href="mailto:ben.rhouma.yessine0610@gmail.com">ben.rhouma.yessine0610@gmail.com</a></li>
+        <li><span class="k">PHONE</span> <a href="tel:+21655347911">+216 55 347 911</a></li>
+        <li><span class="k">LOCATION</span> Tunis, Tunisia</li>
+        <li><span class="k">GITHUB</span> <a href="https://github.com/YessineBR" rel="me">github.com/YessineBR</a></li>
+        <li><span class="k">LINKEDIN</span> <a href="https://linkedin.com/in/yessine-ben-rhouma-aaa9a624b" rel="me">linkedin.com/in/yessine-ben-rhouma</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 Yessine Ben Rhouma · built with pixels, not templates</span>
+    <span><a href="index.html" style="color:inherit">EN</a> · <a href="fr/index.html" style="color:inherit">FR</a> · <a href="ar/index.html" style="color:inherit">AR</a></span>
+  </div>
+</footer>
+
+<script src="js/pixelate.js"></script>
+</body>
+</html>
