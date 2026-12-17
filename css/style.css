@@ -290,6 +290,66 @@ a.ext::after {
   clip-path: polygon(0 46%, 9% 46%, 9% 34%, 18% 34%, 18% 44%, 27% 44%, 27% 28%, 38% 28%, 38% 40%, 48% 40%, 48% 24%, 59% 24%, 59% 38%, 69% 38%, 69% 30%, 79% 30%, 79% 42%, 89% 42%, 89% 34%, 100% 34%, 100% 100%, 0 100%);
 }
 
+/* hero scene art: faded pixel layers between the two hill silhouettes */
+.scene-art {
+  position: absolute;
+  inset: 0;
+  opacity: 0.32;
+  pointer-events: none;
+}
+html[data-theme="light"] .scene-art { opacity: 0.5; }
+
+.s1 { --art1: #04161c; --art2: #bffcf0; --art3: #00e436; --art4: #ff5d8f; }
+.s2 { --art1: #26081f; --art2: #ffd6f2; --art3: #ffb62e; --art4: #ff5d8f; }
+.s3 { --art1: #16243c; --art2: #9fb8ff; --art3: #ffe600; --art4: #ff4d6d; }
+html[data-theme="light"] .s1 { --art1: #1d5a50; --art2: #0077b6; --art3: #00912f; --art4: #d6336c; }
+html[data-theme="light"] .s2 { --art1: #a8607f; --art2: #ffffff; --art3: #b97f47; --art4: #d6336c; }
+html[data-theme="light"] .s3 { --art1: #4a6fa5; --art2: #0077b6; --art3: #b98900; --art4: #c2274a; }
+
+/* city: windows flicker, roof beacons blink */
+.city-win-a { animation: cityblink 2.4s steps(2) infinite; }
+.city-win-b { animation: cityblink 3.1s steps(2) 0.7s infinite; }
+@keyframes cityblink {
+  0%, 54% { opacity: 1; }
+  55%, 100% { opacity: 0.15; }
+}
+.city-beacon { animation: citybeacon 1.6s steps(2) infinite; }
+@keyframes citybeacon {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.1; }
+}
+
+/* countryside: clouds drift, birds flap across */
+.cloud1 { animation: drift 26s steps(52) infinite; }
+.cloud2 { animation: drift 34s steps(68) -12s infinite; }
+.cloud3 { animation: drift 42s steps(84) -30s infinite; }
+@keyframes drift {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(210px); }
+}
+.bird1 { animation: flyby 12s steps(24) infinite; }
+.bird2 { animation: flyby 15s steps(30) -6s infinite; }
+@keyframes flyby {
+  from { transform: translate(-20px, 0); }
+  to { transform: translate(210px, -14px); }
+}
+.bird1 rect, .bird2 rect { animation: flap 0.5s steps(2) infinite; }
+@keyframes flap { 50% { transform: translateY(-1px); } }
+
+/* pacman maze: runner loops the corridor, mouth munches, ghost tails it */
+.pacman { animation: pacmanrun 7s steps(42) infinite; }
+@keyframes pacmanrun {
+  from { transform: translateX(-14px); }
+  to { transform: translateX(206px); }
+}
+.pm-mouth { animation: munch 0.28s steps(2) infinite; }
+@keyframes munch { 50% { opacity: 0; } }
+.ghost { animation: ghostrun 7s steps(42) 0.9s infinite; }
+@keyframes ghostrun {
+  from { transform: translateX(-22px); }
+  to { transform: translateX(198px); }
+}
+
 /* palettes mirror the reference's three scenes: teal night, magenta shop, dusk */
 .s1 { --sky1: #07222b; --sky2: #0d3a41; --hill1: #0a2e33; --hill2: #062026; --star: #bffcf0; --glow: rgba(0, 228, 54, 0.16); }
 .s2 { --sky1: #2a0f3a; --sky2: #4a1140; --hill1: #3a1030; --hill2: #26081f; --star: #ffd6f2; --glow: rgba(255, 93, 143, 0.2); }
@@ -1251,7 +1311,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mascot svg *, .mascot span, .house *, .m-coin-fly, .m-dust, .m-block { animation: none !important; }
+  .mascot svg *, .mascot span, .house *, .m-coin-fly, .m-dust, .m-block, .scene-art * { animation: none !important; }
   .mascot, .m-glasses, .m-chest-lid { transition: none; }
 }
 
