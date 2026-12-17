@@ -24,6 +24,8 @@
   --scan:    rgba(0, 0, 0, 0.14);
   --glow-av: rgba(0, 228, 54, 0.22);
   --glow-dot: rgba(0, 228, 54, 0.5);
+  --house-wall: #232938;
+  --skel-line: #05070c;
   color-scheme: dark;
   /* pixel sun / moon glyphs for the theme toggle */
   --icon-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='3.5' y='3.5' width='3' height='3' fill='black'/%3E%3Cg stroke='black' stroke-width='1.4'%3E%3Cpath d='M5 0.6v1.6M5 7.8v1.6M0.6 5h1.6M7.8 5h1.6M1.9 1.9l1.1 1.1M7 7l1.1 1.1M8.1 1.9L7 3M3 7l-1.1 1.1'/%3E%3C/g%3E%3C/svg%3E");
@@ -46,6 +48,8 @@ html[data-theme="light"] {
   --scan:    rgba(0, 0, 0, 0.06);
   --glow-av: rgba(0, 145, 47, 0.16);
   --glow-dot: rgba(0, 145, 47, 0.35);
+  --house-wall: #f6f4ec;
+  --skel-line: #16181d;
   color-scheme: light;
 }
 
@@ -88,6 +92,15 @@ a:focus-visible, .btn:focus-visible {
   margin-inline: auto;
   padding-inline: 20px;
 }
+
+/* hero scene palettes are registered so theme switches can
+   transition the gradients instead of snapping */
+@property --sky1 { syntax: "<color>"; inherits: true; initial-value: #07222b; }
+@property --sky2 { syntax: "<color>"; inherits: true; initial-value: #0d3a41; }
+@property --hill1 { syntax: "<color>"; inherits: true; initial-value: #0a2e33; }
+@property --hill2 { syntax: "<color>"; inherits: true; initial-value: #062026; }
+@property --star { syntax: "<color>"; inherits: true; initial-value: #bffcf0; }
+@property --glow { syntax: "<color>"; inherits: true; initial-value: rgba(0, 228, 54, 0.16); }
 
 /* ---------- top nav ---------- */
 
@@ -221,7 +234,14 @@ a.ext::after {
 
 .slide.is-active { opacity: 1; pointer-events: auto; }
 
-.scene { position: absolute; inset: 0; }
+.scene {
+  position: absolute;
+  inset: 0;
+  transition:
+    --sky1 0.45s steps(5), --sky2 0.45s steps(5),
+    --hill1 0.45s steps(5), --hill2 0.45s steps(5),
+    --star 0.45s steps(5), --glow 0.45s steps(5);
+}
 
 /* starfield + sky + glow, all CSS — no image assets */
 .scene {
@@ -261,6 +281,28 @@ a.ext::after {
 .s1 { --sky1: #07222b; --sky2: #0d3a41; --hill1: #0a2e33; --hill2: #062026; --star: #bffcf0; --glow: rgba(0, 228, 54, 0.16); }
 .s2 { --sky1: #2a0f3a; --sky2: #4a1140; --hill1: #3a1030; --hill2: #26081f; --star: #ffd6f2; --glow: rgba(255, 93, 143, 0.2); }
 .s3 { --sky1: #274067; --sky2: #7a4a6e; --hill1: #5d3a56; --hill2: #3c2740; --star: #ffffff; --glow: rgba(255, 182, 206, 0.22); }
+
+/* daylight versions of the three scenes for light mode */
+html[data-theme="light"] .s1 { --sky1: #9adcf0; --sky2: #e3f8fd; --hill1: #59c4ac; --hill2: #3ba38d; --star: #ffffff; --glow: rgba(0, 145, 47, 0.14); }
+html[data-theme="light"] .s2 { --sky1: #ffc9dd; --sky2: #ffeef5; --hill1: #f291b4; --hill2: #dd7099; --star: #ffffff; --glow: rgba(214, 51, 108, 0.14); }
+html[data-theme="light"] .s3 { --sky1: #ffd9a3; --sky2: #ffefd2; --hill1: #d9a066; --hill2: #b97f47; --star: #ffffff; --glow: rgba(180, 83, 9, 0.14); }
+
+html[data-theme="light"] .slide-text h1 {
+  color: #16181d;
+  text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.75);
+}
+
+html[data-theme="light"] .slide-text .role {
+  color: var(--acc);
+  text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.75);
+}
+
+html[data-theme="light"] .slide-dots button {
+  border-color: #16181d;
+  box-shadow: 2px 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+html[data-theme="light"] .slide-dots button.active { background: #16181d; }
 
 .slide-text {
   position: absolute;
@@ -598,6 +640,606 @@ footer {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
+}
+
+/* ---------- mascot: pixel buddy that follows scroll ---------- */
+
+.mascot {
+  position: fixed;
+  bottom: 10px;
+  left: 0;
+  z-index: 40;
+  width: 48px;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.m-dir, .m-bob { display: block; }
+
+.m-bob { animation: mbob 1.6s steps(2) infinite; }
+
+@keyframes mbob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1px); }
+}
+
+.m-svg { display: block; }
+
+.m-svg g { transform-box: view-box; }
+
+.m-prop-hammer { display: none; }
+
+.mascot.m-hop .m-svg { animation: mhop 0.18s steps(2); }
+@keyframes mhop { 50% { transform: translateY(-5px); } }
+
+.mascot.m-jump .m-svg { animation: mjump 0.55s steps(6); }
+@keyframes mjump {
+  0% { transform: translateY(0) scaleY(1); }
+  30% { transform: translateY(-16px) scaleY(1.1); }
+  60% { transform: translateY(0) scaleY(0.85); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+.mascot.m-flip .m-svg { animation: mflip 0.6s steps(10); }
+@keyframes mflip { to { transform: rotate(360deg); } }
+
+/* section poses */
+.mascot.pose-wave .m-armR { transform-origin: 19px 14px; animation: mwave 5s steps(2) both; }
+@keyframes mwave {
+  0%, 10% { transform: rotate(0deg); }
+  14%, 26% { transform: rotate(-120deg); }
+  30%, 42% { transform: rotate(0deg); }
+  46%, 58% { transform: rotate(-120deg); }
+  62%, 74% { transform: rotate(0deg); }
+  78%, 100% { transform: rotate(0deg); }
+}
+
+.mascot.pose-type .m-armL { animation: mtype 5s steps(2) both; }
+.mascot.pose-type .m-armR { animation: mtype 5s steps(2) both; }
+@keyframes mtype {
+  0%, 10% { transform: translateY(0); }
+  12%, 18% { transform: translateY(1px); }
+  20%, 26% { transform: translateY(0); }
+  28%, 34% { transform: translateY(1px); }
+  36%, 42% { transform: translateY(0); }
+  44%, 50% { transform: translateY(1px); }
+  52%, 58% { transform: translateY(0); }
+  60%, 66% { transform: translateY(1px); }
+  68%, 74% { transform: translateY(0); }
+  76%, 82% { transform: translateY(1px); }
+  84%, 100% { transform: translateY(0); }
+}
+
+.mascot.pose-hammer .m-armR { transform-origin: 19px 14px; animation: mham 0.5s steps(2) infinite; }
+.mascot.pose-hammer .m-prop-hammer { display: block; }
+@keyframes mham {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(15deg); }
+}
+
+.mascot.pose-salute .m-armR { transform: rotate(-140deg); transform-origin: 19px 14px; }
+
+.m-emote {
+  position: absolute;
+  bottom: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--pixel-font);
+  font-size: 8px;
+  line-height: 1.7;
+  background: var(--bg2);
+  color: var(--ink);
+  border: 2px solid var(--bg3);
+  padding: 5px 7px;
+  width: max-content;
+  max-width: 240px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s steps(3);
+}
+
+.mascot.emote .m-emote { opacity: 1; }
+
+/* mascot props (injected by site.js) */
+.m-bob { position: relative; }
+.m-bob .m-svg { position: relative; z-index: 1; }
+.m-skel-svg, .m-flame-svg, .m-bike, .m-laptop, .m-camera, .m-gun,
+.m-target, .m-torch, .m-cone, .m-flash, .m-muzzle, .m-desk, .m-chair,
+.m-camp, .m-firefly, .m-mug, .m-chest, .m-gem, .m-broom, .m-glasses-hold,
+.m-headphones, .m-map, .m-can, .m-sprout,
+.m-ramen, .m-aura, .m-log, .m-sweat, .m-puff { display: none; position: absolute; }
+
+.m-skel-svg, .m-flame-svg { left: 0; top: 0; z-index: 2; }
+/* 1px outline keeps the skeleton readable on the light palette */
+.m-skel-svg {
+  filter:
+    drop-shadow(1px 0 0 var(--skel-line)) drop-shadow(-1px 0 0 var(--skel-line))
+    drop-shadow(0 1px 0 var(--skel-line)) drop-shadow(0 -1px 0 var(--skel-line));
+}
+.m-bike { left: -12px; bottom: -4px; z-index: 0; }
+.m-laptop { left: 8px; bottom: -2px; z-index: 2; }
+.m-chair { left: 0; top: 0; z-index: 0; }
+.m-desk { left: 0; top: 0; z-index: 2; }
+.m-camera { left: 30px; top: 4px; z-index: 2; }
+.m-gun { left: 40px; bottom: 16px; z-index: 2; }
+.m-target { left: 56px; bottom: 0; z-index: 1; }
+.m-torch { left: 42px; bottom: 15px; z-index: 2; }
+.m-cone {
+  /* apex sits on the torch lens so the beam leaves the hand */
+  left: 47px;
+  bottom: -6px;
+  width: 90px;
+  height: 44px;
+  z-index: 0;
+  background: linear-gradient(90deg, rgba(255, 236, 39, 0.55), rgba(255, 236, 39, 0));
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+.m-flash { left: 34px; top: 2px; width: 10px; height: 10px; background: #fff; z-index: 3; }
+.m-muzzle { left: 48px; bottom: 17px; width: 6px; height: 4px; background: var(--acc2); z-index: 3; }
+
+/* shared 5s bookends: props ease in at 0-12% and pack away at 88-100%,
+   arms glide so static pose swaps never snap */
+@keyframes mfadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mfadeout { from { opacity: 1; } to { opacity: 0; } }
+.mascot .m-armL, .mascot .m-armR { transition: transform 0.6s steps(4); }
+
+/* idle acts */
+.act-moto .m-bike { display: block; animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both; }
+.act-moto .m-bob { animation: mride 5s steps(2) both; }
+.act-moto .m-wheelL, .act-moto .m-wheelR { transform-box: view-box; animation: mspin 0.5s steps(8) infinite; }
+.act-moto .m-wheelL { transform-origin: 8px 10px; }
+.act-moto .m-wheelR { transform-origin: 28px 10px; }
+@keyframes mride {
+  0%, 10% { transform: translateY(0); }
+  12%, 16% { transform: translateY(1px); }
+  20%, 24% { transform: translateY(0); }
+  28%, 32% { transform: translateY(1px); }
+  36%, 40% { transform: translateY(0); }
+  44%, 48% { transform: translateY(1px); }
+  52%, 56% { transform: translateY(0); }
+  60%, 64% { transform: translateY(1px); }
+  68%, 72% { transform: translateY(0); }
+  76%, 80% { transform: translateY(1px); }
+  84%, 100% { transform: translateY(0); }
+}
+@keyframes mspin { to { transform: rotate(360deg); } }
+
+.act-laptop .m-laptop, .act-laptop .m-desk, .act-laptop .m-chair {
+  display: block;
+  animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both;
+}
+.act-laptop .m-laptop { left: 9px; bottom: 18px; z-index: 3; }
+.act-laptop .m-armL { animation: mtype 5s steps(2) both; }
+.act-laptop .m-armR { animation: mtype 5s steps(2) both; }
+
+.act-camera .m-camera { display: block; animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both; }
+.act-camera .m-flash {
+  display: block;
+  animation: mflash 0.9s steps(2) infinite, mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both;
+}
+@keyframes mflash { 0% { opacity: 0.9; } 50% { opacity: 0; } }
+
+.act-target .m-target, .act-target .m-gun {
+  display: block;
+  animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both;
+}
+.act-target .m-gun { animation: mshot 0.5s steps(2) infinite, mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both; }
+.act-target .m-muzzle {
+  display: block;
+  animation: mflash 0.5s steps(2) infinite, mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both;
+}
+.act-target .m-target { animation: mfall 0.9s steps(4) 0.7s forwards; transform-origin: 50% 100%; }
+@keyframes mshot { 50% { transform: translateY(-1px); } }
+@keyframes mfall { to { transform: rotate(78deg); } }
+
+.act-pat .m-armR { transform: rotate(24deg); transform-origin: 19px 14px; }
+
+/* section gestures */
+.pose-point .m-armL { transform: rotate(-115deg); transform-origin: 4px 14px; }
+.pose-point .m-armR { transform: rotate(-115deg); transform-origin: 19px 14px; }
+.pose-thumbs .m-armR { transform: rotate(-150deg); transform-origin: 19px 14px; }
+.m-thumb { display: none; }
+.pose-thumbs .m-thumb { display: block; }
+
+/* theme tricks */
+.as-skel .m-svg { visibility: hidden; }
+.as-skel .m-skel-svg { display: block; }
+.m-burn .m-flame-svg { display: block; animation: mflick 0.24s steps(2) infinite; }
+@keyframes mflick { 50% { transform: translateY(1px) scaleY(0.92); } }
+.on-torch .m-torch, .on-torch .m-cone { display: block; }
+.on-torch .m-cone { animation: mflick 0.3s steps(2) infinite; }
+.on-torch .m-armR { transform: rotate(-70deg); transform-origin: 19px 14px; }
+
+/* walking + hiding */
+.m-walk .m-bob { animation: mwalk 0.22s steps(2) infinite; }
+@keyframes mwalk { 50% { transform: translateY(2px); } }
+.mascot { transition: opacity 0.3s steps(3); }
+.mascot.m-gone { opacity: 0; }
+
+/* the house in the corner */
+.house { position: fixed; right: 12px; bottom: 10px; width: 96px; height: 90px; z-index: 39; }
+.house .m-door { transform-box: view-box; transform-origin: 14px 22px; transition: transform 0.25s steps(3); }
+.house.door-open .m-door { transform: translateX(-6px); }
+.house .m-glass { transition: fill 0.3s steps(2); }
+.house.lit .m-glass { fill: #ffec27; }
+.m-smoke {
+  position: absolute;
+  left: 66px;
+  top: -6px;
+  width: 4px;
+  height: 4px;
+  background: #cfd6dd;
+  opacity: 0;
+}
+.house.smoking .m-smoke { animation: msmoke 1.6s steps(4) infinite; }
+.house.smoking .s2 { animation-delay: 0.5s; }
+.house.smoking .s3 { animation-delay: 1s; }
+@keyframes msmoke {
+  0% { opacity: 0.7; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(5px, -16px); }
+}
+
+/* coins */
+.m-wallet {
+  position: fixed;
+  right: 26px;
+  bottom: 106px;
+  z-index: 41;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--pixel-font);
+  font-size: 9px;
+  color: var(--ink);
+  background: var(--bg2);
+  border: 2px solid var(--bg3);
+  padding: 4px 7px;
+  box-shadow: 3px 3px 0 var(--dark);
+}
+.m-coin-ico { width: 10px; height: 10px; border-radius: 50%; background: var(--acc2); border: 2px solid var(--dark); }
+.m-wallet.pop { animation: wpop 0.3s steps(3); }
+@keyframes wpop { 50% { transform: scale(1.25); } }
+/* Mario-style ? block he punches for coins */
+.m-block {
+  position: fixed;
+  z-index: 39;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--pixel-font);
+  font-size: 12px;
+  color: #14161c;
+  background: #f8b800;
+  border: 3px solid #14161c;
+  box-shadow: 3px 3px 0 var(--dark);
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+}
+.m-block.shatter { animation: mshatter 0.4s steps(4) forwards; }
+@keyframes mshatter {
+  0% { opacity: 1; transform: scale(1); }
+  40% { opacity: 1; transform: scale(1.2); filter: brightness(1.8); }
+  100% { opacity: 0; transform: scale(0.5); }
+}
+
+/* dust kicked up by the house sprint */
+.m-dust {
+  position: fixed;
+  z-index: 38;
+  width: 4px;
+  height: 4px;
+  background: #cfd6dd;
+  opacity: 0.8;
+  pointer-events: none;
+  animation: mdust 0.5s steps(4) forwards;
+}
+@keyframes mdust { to { opacity: 0; transform: translate(-8px, -8px); } }
+
+.m-coin-fly {
+  position: fixed;
+  z-index: 60;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--acc2);
+  border: 2px solid var(--dark);
+}
+.bumped { animation: mbump 0.3s steps(3); }
+@keyframes mbump { 50% { transform: translateY(-6px); } }
+
+/* section highlight while he reacts to it */
+.sec-hl { outline: 3px dashed var(--acc3); outline-offset: 6px; }
+
+/* --- glasses: readable glint, worn by default, off only for the wipe act --- */
+/* pupils ride inside the glass: scan + blink, step-end so they jump, not glide */
+.m-eyes { animation: mscan 7s step-end infinite; }
+@keyframes mscan {
+  0%, 12% { transform: translate(0, 0); opacity: 1; }
+  13%, 22% { transform: translate(1px, 0); opacity: 1; }
+  23%, 32% { transform: translate(-1px, 0); opacity: 1; }
+  33%, 40% { transform: translate(0, 1px); opacity: 1; }
+  41%, 55% { transform: translate(0, 0); opacity: 1; }
+  56%, 58% { transform: translate(0, 0); opacity: 0; }
+  59%, 70% { transform: translate(1px, 0); opacity: 1; }
+  71%, 80% { transform: translate(-1px, 1px); opacity: 1; }
+  81%, 83% { transform: translate(0, 0); opacity: 0; }
+  84%, 100% { transform: translate(0, 0); opacity: 1; }
+}
+.m-glasses { transform-box: view-box; transition: transform 0.2s steps(2); }
+.act-nap .m-glasses { transform: translateY(-2px); }
+.act-wipe.off .m-glasses { display: none; }
+.act-wipe.off .m-glasses-hold { display: block; animation: mfadein 0.24s steps(2) both, mfadeout 0.24s steps(2) 1.76s both; }
+
+/* --- floor nap --- */
+.act-nap .m-bob { animation: mnap 5s steps(2) both; }
+@keyframes mnap {
+  0%, 10% { transform: translateY(0) rotate(0deg); }
+  12%, 86% { transform: translateY(6px) rotate(-6deg); }
+  88%, 100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* --- prop placements --- */
+.m-camp { left: 0; top: 0; z-index: 2; }
+.act-camp .m-camp { animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both; }
+.m-mug { left: 38px; bottom: 14px; z-index: 2; }
+.m-chest { left: 54px; bottom: 0; z-index: 1; }
+.m-gem { left: 16px; top: -14px; z-index: 3; }
+.m-broom { left: 40px; bottom: 0; z-index: 2; }
+.m-glasses-hold { left: 34px; bottom: 12px; z-index: 2; }
+.m-headphones { left: 0; top: 0; z-index: 2; }
+.m-map { left: 9px; bottom: 12px; z-index: 2; }
+.m-can { left: 42px; bottom: 16px; z-index: 2; }
+.m-sprout { left: 54px; bottom: 0; z-index: 1; transform-origin: 50% 100%; }
+.m-firefly {
+  width: 4px;
+  height: 4px;
+  background: #ffec27;
+  box-shadow: 0 0 6px 2px rgba(255, 236, 39, 0.7);
+  left: 40px;
+  top: 2px;
+  z-index: 3;
+}
+
+/* --- wave hello --- */
+.act-wave .m-armR { transform-origin: 19px 14px; animation: mwave 5s steps(2) both; }
+
+/* --- campfire cooking --- */
+.act-camp .m-camp { display: block; }
+.act-camp .m-camp-fire { transform-box: view-box; animation: mfire 0.4s steps(2) infinite; }
+@keyframes mfire { 50% { transform: translateY(-1px); } }
+.act-camp .m-armR { transform-origin: 19px 14px; animation: mstir 5s steps(4) both; }
+.act-camp .m-bob { animation: mbounce 5s steps(2) both; }
+@keyframes mstir {
+  0%, 10% { transform: rotate(0deg); }
+  12%, 22% { transform: rotate(-18deg); }
+  24%, 34% { transform: rotate(14deg); }
+  36%, 46% { transform: rotate(-18deg); }
+  48%, 58% { transform: rotate(14deg); }
+  60%, 70% { transform: rotate(-18deg); }
+  72%, 80% { transform: rotate(14deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+@keyframes mbounce {
+  0%, 10% { transform: translateY(0); }
+  12%, 18% { transform: translateY(2px); }
+  20%, 26% { transform: translateY(0); }
+  28%, 34% { transform: translateY(2px); }
+  36%, 42% { transform: translateY(0); }
+  44%, 50% { transform: translateY(2px); }
+  52%, 58% { transform: translateY(0); }
+  60%, 66% { transform: translateY(2px); }
+  68%, 74% { transform: translateY(0); }
+  76%, 82% { transform: translateY(2px); }
+  84%, 100% { transform: translateY(0); }
+}
+
+/* --- firefly chase --- */
+.act-firefly .m-firefly {
+  display: block;
+  animation: mffwig 5s steps(20) both, mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both;
+}
+@keyframes mffwig {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-26px, -6px); }
+  50% { transform: translate(8px, -2px); }
+  75% { transform: translate(-14px, 4px); }
+  100% { transform: translate(0, 0); }
+}
+.ff-away .m-firefly { animation: mffup 1.1s steps(6) forwards; }
+@keyframes mffup { to { transform: translate(6px, -70px); opacity: 0; } }
+.ff-away .m-armL { transform: rotate(24deg); transform-origin: 4px 14px; }
+.ff-away .m-armR { transform: rotate(-24deg); transform-origin: 19px 14px; }
+
+/* --- coffee break --- */
+.act-coffee .m-mug { display: block; animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both; }
+.m-steam1 { animation: msteam 1.6s steps(4) infinite; }
+.m-steam2 { animation: msteam 1.6s steps(4) 0.8s infinite; }
+@keyframes msteam {
+  0% { opacity: 0.9; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-3px); }
+}
+.sip .m-armR { transform: rotate(-95deg); transform-origin: 19px 14px; }
+
+/* --- treasure chest --- */
+.act-chest .m-chest { display: block; animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both; }
+.m-chest-lid { transform-box: view-box; transform-origin: 0px 4px; transition: transform 0.3s steps(3); }
+.act-chest.hold .m-chest-lid { transform: rotate(-70deg); }
+.act-chest.hold .m-gem {
+  display: block;
+  animation: mglow 0.8s steps(2) infinite, mfadein 0.24s steps(2) both, mfadeout 0.24s steps(2) 1.76s both;
+}
+@keyframes mglow { 50% { filter: brightness(1.4); } }
+
+/* --- yard sweeping --- */
+.act-sweep .m-broom { display: block; transform: rotate(12deg); animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both; }
+.act-sweep .m-armR { transform-origin: 19px 14px; animation: mstir 5s steps(4) both; }
+.act-sweep .m-bob { animation: msway 5s steps(2) both; }
+@keyframes msway {
+  0%, 10% { transform: rotate(0deg); }
+  14%, 26% { transform: rotate(3deg); }
+  30%, 42% { transform: rotate(0deg); }
+  46%, 58% { transform: rotate(3deg); }
+  62%, 74% { transform: rotate(0deg); }
+  78%, 100% { transform: rotate(0deg); }
+}
+.brow .m-armL { transform: rotate(-120deg); transform-origin: 4px 14px; }
+
+/* --- glasses wipe & hair fix --- */
+.wiping .m-armL { transform-origin: 4px 14px; animation: mwipe 0.4s steps(2) infinite; }
+@keyframes mwipe { 50% { transform: rotate(-60deg); } }
+.hairfix .m-armR { transform: rotate(-150deg); transform-origin: 19px 14px; }
+
+/* --- listening to music --- */
+.act-music .m-headphones { display: block; animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both; }
+.act-music .m-bob { animation: mbounce 5s steps(2) both; }
+.act-music .m-svg { transform-origin: 50% 100%; animation: mtap 5s steps(2) both; }
+@keyframes mtap {
+  0%, 10% { transform: rotate(0deg); }
+  12%, 20% { transform: rotate(2deg); }
+  22%, 30% { transform: rotate(0deg); }
+  32%, 40% { transform: rotate(2deg); }
+  42%, 50% { transform: rotate(0deg); }
+  52%, 60% { transform: rotate(2deg); }
+  62%, 70% { transform: rotate(0deg); }
+  72%, 80% { transform: rotate(2deg); }
+  84%, 100% { transform: rotate(0deg); }
+}
+
+/* --- map / compass check --- */
+.act-map .m-map { display: block; animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both; }
+.act-map .m-armL { transform: rotate(-35deg); transform-origin: 4px 14px; }
+.act-map .m-armR { transform: rotate(-35deg); transform-origin: 19px 14px; }
+.act-map .m-bob { animation: mlook 5s steps(2) both; }
+@keyframes mlook {
+  0%, 10% { transform: translateY(0) rotate(0deg); }
+  14%, 26% { transform: translateY(2px) rotate(3deg); }
+  30%, 42% { transform: translateY(0) rotate(0deg); }
+  46%, 58% { transform: translateY(2px) rotate(3deg); }
+  62%, 74% { transform: translateY(0) rotate(0deg); }
+  78%, 100% { transform: translateY(0) rotate(0deg); }
+}
+.scratch .m-armR { transform: rotate(-140deg); transform-origin: 19px 14px; }
+
+/* --- watering the plant --- */
+.act-plant .m-can, .act-plant .m-sprout {
+  display: block;
+  animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both;
+}
+.act-plant .m-armR { transform: rotate(-60deg); transform-origin: 19px 14px; }
+.act-plant .m-can { transform: rotate(18deg); }
+.m-drop { animation: mdrop 0.7s steps(3) infinite; }
+@keyframes mdrop {
+  0% { opacity: 0.9; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(6px); }
+}
+.act-plant .m-sprout { animation: msprout 1.6s steps(5) 2.2s both; }
+@keyframes msprout {
+  from { transform: translateY(8px) scaleY(0.2); }
+  to { transform: translateY(0) scaleY(1); }
+}
+.nod .m-bob { animation: mnod 0.5s steps(2); }
+@keyframes mnod { 50% { transform: translateY(3px); } }
+
+/* --- anime: glasses push glint --- */
+.m-glintflash { display: none; transform-box: view-box; }
+.glint .m-glintflash { display: block; animation: mglintflash 0.5s steps(4) forwards; }
+@keyframes mglintflash {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(12px); opacity: 0.9; }
+}
+.pushg .m-armR { transform: rotate(-120deg); transform-origin: 19px 14px; }
+
+/* --- anime: ramen --- */
+.m-ramen { left: 36px; bottom: 12px; z-index: 2; }
+.act-ramen .m-ramen { display: block; animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both; }
+.act-ramen .m-armR { transform-origin: 19px 14px; animation: mslurp 5s steps(4) both; }
+.act-ramen .m-bob { animation: mbounce 5s steps(2) both; }
+@keyframes mslurp {
+  0%, 10% { transform: rotate(0deg); }
+  12%, 30% { transform: rotate(-55deg); }
+  32%, 50% { transform: rotate(-70deg); }
+  52%, 70% { transform: rotate(-55deg); }
+  72%, 86% { transform: rotate(-70deg); }
+  88%, 100% { transform: rotate(0deg); }
+}
+
+/* --- anime: power-up aura --- */
+.m-aura { left: -12px; top: 0; z-index: 0; }
+.act-aura .m-aura { display: block; animation: mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both; }
+.act-aura .m-aura rect { animation: mauraf 0.35s steps(2) infinite; }
+@keyframes mauraf { 50% { opacity: 0.35; } }
+.act-aura .m-armL { transform: rotate(28deg); transform-origin: 4px 14px; }
+.act-aura .m-armR { transform: rotate(-28deg); transform-origin: 19px 14px; }
+.act-aura .m-bob { animation: mcharge 5s steps(2) both; }
+@keyframes mcharge {
+  0%, 10% { transform: translateY(0); }
+  12%, 24% { transform: translateY(-1px); }
+  26%, 38% { transform: translateY(0); }
+  40%, 52% { transform: translateY(-1px); }
+  54%, 66% { transform: translateY(0); }
+  68%, 80% { transform: translateY(-1px); }
+  84%, 100% { transform: translateY(0); }
+}
+.shrug .m-armL { transform: rotate(30deg); transform-origin: 4px 14px; }
+.shrug .m-armR { transform: rotate(-30deg); transform-origin: 19px 14px; }
+
+/* --- anime: ninja hand-signs, smoke puff, log decoy --- */
+.act-ninja .m-armR { transform-origin: 19px 14px; animation: mposesR 5s steps(6) both; }
+.act-ninja .m-armL { transform-origin: 4px 14px; animation: mposesL 5s steps(6) both; }
+@keyframes mposesR {
+  0%, 10% { transform: rotate(0deg); }
+  12%, 30% { transform: rotate(-20deg); }
+  32%, 50% { transform: rotate(-90deg); }
+  52%, 70% { transform: rotate(-140deg); }
+  72%, 86% { transform: rotate(-20deg); }
+  88%, 100% { transform: rotate(0deg); }
+}
+@keyframes mposesL {
+  0%, 10% { transform: rotate(0deg); }
+  12%, 30% { transform: rotate(20deg); }
+  32%, 50% { transform: rotate(90deg); }
+  52%, 70% { transform: rotate(140deg); }
+  72%, 86% { transform: rotate(20deg); }
+  88%, 100% { transform: rotate(0deg); }
+}
+.puff .m-puff { display: block; animation: mpuff 1.2s steps(5) forwards; }
+@keyframes mpuff {
+  0% { opacity: 0.95; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(6px, -14px) scale(1.6); }
+}
+.log .m-log { display: block; animation: mfadein 0.24s steps(2) both, mfadeout 0.24s steps(2) 1.76s both; }
+.wave .m-armR { transform-origin: 19px 14px; animation: mwaveaway 0.35s steps(2) 3; }
+@keyframes mwaveaway { 50% { transform: rotate(-140deg); } }
+
+/* --- anime: sweatdrop dramatic slump --- */
+.m-puff { left: 50px; top: 4px; width: 6px; height: 6px; background: #cfd6dd; z-index: 3; }
+.m-log { left: 56px; bottom: 0; z-index: 1; }
+.m-sweat { left: 44px; top: 0; z-index: 3; }
+.act-sweat .m-bob { animation: msigh 5s steps(2) both; }
+@keyframes msigh {
+  0%, 10% { transform: translateY(0); }
+  12%, 40% { transform: translateY(3px); }
+  42%, 50% { transform: translateY(4px); }
+  52%, 86% { transform: translateY(3px); }
+  88%, 100% { transform: translateY(0); }
+}
+.act-sweat .m-sweat {
+  display: block;
+  animation: mdrip 1.4s steps(4) infinite, mfadein 0.6s steps(4) both, mfadeout 0.6s steps(4) 4.4s both;
+}
+@keyframes mdrip {
+  0% { opacity: 0; transform: translateY(-2px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot svg *, .mascot span, .house *, .m-coin-fly, .m-dust, .m-block { animation: none !important; }
+  .mascot, .m-glasses, .m-chest-lid { transition: none; }
 }
 
 /* ---------- small screens ---------- */
